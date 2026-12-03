@@ -1,3 +1,7 @@
+from dotenv import load_dotenv
+
+load_dotenv()
+
 import os
 from pathlib import Path
 from flask import Flask
@@ -255,7 +259,7 @@ def barcode(asset_id):
 def forbidden(e): return render_template("error.html",message="Administrator access required."),403
 if __name__=="__main__":
     init_db()
-    app.run(host="127.0.0.1",port=5000,debug=False)
+    app.run(host="voidwalker",port=5000,debug=False)
 
 if __name__ == "__main__":
     app.run(
